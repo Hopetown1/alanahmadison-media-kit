@@ -1,0 +1,11 @@
+---
+import Page from '../layouts/Page.astro';
+import MediaKit from '../components/MediaKit';
+import { variants, type Variant } from '../kit';
+export function getStaticPaths() {
+  return variants.map((variant) => ({ params: { variant: variant.id }, props: { variant } }));
+}
+interface Props { variant: Variant }
+const { variant } = Astro.props;
+---
+<Page {variant}><MediaKit {variant} /></Page>
