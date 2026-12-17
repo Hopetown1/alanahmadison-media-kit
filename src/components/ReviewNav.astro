@@ -1,0 +1,17 @@
+---
+import { sections, variants, type Variant } from '../kit';
+interface Props { variant?: Variant }
+const { variant } = Astro.props;
+---
+<header class="review-bar">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="review-inner">
+    <a href="/" aria-current={!variant ? 'page' : undefined}>Compare designs</a>
+    <nav aria-label="Design variations">
+      {variants.map(({ id, name }) => <a href={`/${id}/`} aria-current={id === variant?.id ? 'page' : undefined}>{name}</a>)}
+    </nav>
+  </div>
+  {variant && <nav class="section-links" aria-label="Media kit sections">
+    {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+  </nav>}
+</header>

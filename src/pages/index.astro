@@ -1,0 +1,22 @@
+---
+import Page from '../layouts/Page.astro';
+import { kit, variants } from '../kit';
+---
+<Page>
+  <div class="comparison">
+    <p class="label">Media kit · Design review</p>
+    <h1>Three directions for<br />Alanah Madison</h1>
+    <p>Compare the same media kit in three Umber designs. None is final. Figures, clips and contact details are placeholders.</p>
+    <ul class="design-list">
+      {variants.map(({ id, name, intro, grain }) => (
+        <li>
+          <a href={`/${id}/`} class={`design-card ${id}`}>
+            <span class="sample" aria-hidden="true"><span>{kit.first} <em>{kit.last}</em></span></span>
+            <span class="design-card-body"><strong>{name}</strong><span>{intro}<br />{grain}</span><span class="visit">View {name} <span aria-hidden="true">→</span></span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="review-note">To share one design, copy its page address. To share all three, copy this page’s address.</p>
+  </div>
+</Page>

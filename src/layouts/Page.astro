@@ -1,0 +1,30 @@
+---
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import '@fontsource-variable/cormorant-garamond/wght.css';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+import '@fontsource-variable/manrope/wght.css';
+import '../styles/site.css';
+import ReviewNav from '../components/ReviewNav.astro';
+import type { Variant } from '../kit';
+interface Props { variant?: Variant }
+const { variant } = Astro.props;
+const title = variant ? `${variant.name} · Alanah Madison media kit review` : 'Compare three designs · Alanah Madison media kit review';
+const description = 'A design review with three media kit variations. Audience figures, clips and contact details are placeholders.';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <ReviewNav {variant} />
+    <main id="main" tabindex="-1"><slot /></main>
+  </body>
+</html>
